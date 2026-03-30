@@ -1,0 +1,69 @@
+.input-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.input-wrapper {
+  position: relative;
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--duration-fast) var(--ease-out-expo),
+              box-shadow var(--duration-fast) var(--ease-out-expo);
+}
+
+.input-wrapper.focused {
+  border-color: var(--border-active);
+  box-shadow: 0 0 0 1px rgba(108, 99, 255, 0.2);
+}
+
+.input-wrapper.error {
+  border-color: var(--accent-danger);
+}
+
+.custom-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  padding: 24px 16px 8px 16px; /* Space for the floating label */
+  font-size: var(--text-body);
+  outline: none;
+}
+
+.floating-label {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  color: var(--text-secondary);
+  font-size: var(--text-body);
+  pointer-events: none;
+  transition: all var(--duration-base) var(--ease-out-expo);
+  transform-origin: left top;
+}
+
+.floating-label.floating {
+  transform: translateY(-10px) scale(0.75);
+  color: var(--text-secondary);
+}
+
+.input-wrapper.focused .floating-label.floating {
+  color: var(--accent-primary);
+}
+
+.input-wrapper.error .floating-label.floating {
+  color: var(--accent-danger);
+}
+
+.required-asterisk {
+  color: var(--accent-danger);
+}
+
+.input-error-msg {
+  color: var(--accent-danger);
+  font-size: var(--text-xs);
+  padding-left: 4px;
+}

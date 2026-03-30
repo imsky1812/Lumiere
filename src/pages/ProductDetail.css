@@ -1,0 +1,217 @@
+.product-page {
+  padding-top: 100px;
+}
+
+.product-grid {
+  display: flex;
+  gap: var(--space-6);
+  padding-bottom: var(--space-8);
+}
+
+/* Left Panel - 55% Gallery */
+.gallery-section {
+  flex: 0 0 55%;
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.thumbnail-strip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 80px;
+}
+
+.thumbnail-btn {
+  width: 100%;
+  aspect-ratio: 3/4;
+  padding: 0;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--duration-fast);
+  background: var(--bg-surface);
+}
+
+.thumbnail-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+  transition: opacity var(--duration-base);
+}
+
+.thumbnail-btn:hover img,
+.thumbnail-btn.active img {
+  opacity: 1;
+}
+
+.thumbnail-btn.active {
+  border-color: var(--accent-primary);
+}
+
+.main-image-viewport {
+  position: relative;
+  flex: 1;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  height: calc(100vh - 120px);
+  min-height: 600px;
+}
+
+.main-detail-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-page) var(--ease-out-expo);
+}
+
+/* Hover Zoom effect */
+.main-image-viewport:hover .main-detail-image {
+  transform: scale(1.08); /* Zoom on hover for detail inspection */
+  cursor: zoom-in;
+}
+
+
+/* Right Panel - 45% Details */
+.details-section {
+  flex: 0 0 45%;
+  position: relative;
+}
+
+.details-sticky-wrap {
+  position: sticky;
+  top: 100px;
+  padding: var(--space-2) var(--space-4);
+}
+
+.product-heading {
+  font-size: var(--text-h1);
+  letter-spacing: -0.02em;
+}
+
+.product-price-large {
+  font-size: var(--text-h2);
+  color: var(--text-primary);
+}
+
+.underline-hover {
+  position: relative;
+}
+.underline-hover::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-fast);
+}
+.underline-hover:hover::after {
+  transform: scaleX(1);
+}
+
+/* Options Pickers */
+.selector-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.size-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.size-pills .btn-pill {
+  width: 60px; /* Uniform width */
+  text-align: center;
+  font-weight: 600;
+}
+
+.color-circles {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.swatch-large {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--border-subtle);
+  cursor: pointer;
+  transition: all var(--duration-fast);
+}
+
+.swatch-large:hover {
+  transform: scale(1.1);
+}
+
+.swatch-large.active {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.2);
+}
+
+/* Purchasing */
+.purchase-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.quantity-stepper {
+  display: flex;
+  align-items: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 4px;
+}
+
+.h-12 { height: 48px; }
+.w-12 { width: 48px; }
+
+/* Features */
+.feature-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.text-success { color: var(--accent-success); }
+
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .product-grid {
+    flex-direction: column;
+  }
+  .gallery-section, .details-section {
+    flex: 0 0 100%;
+  }
+  .main-image-viewport { height: 60vh; min-height: 400px; }
+  .details-sticky-wrap { position: relative; top: 0; padding: 0; }
+  
+  .desktop-only { display: none !important; }
+  
+  /* Mobile Thumbnails */
+  .thumbnail-strip.md-hidden {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    overflow-x: auto;
+    gap: var(--space-2);
+    padding-bottom: 4px;
+  }
+  .thumbnail-strip.md-hidden .thumbnail-btn {
+    width: 64px;
+    flex-shrink: 0;
+  }
+}

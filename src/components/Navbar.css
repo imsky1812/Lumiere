@@ -1,0 +1,184 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  z-index: 100;
+  transition: all var(--duration-base) var(--ease-out-expo);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+}
+
+.navbar.scrolled {
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  height: 70px; /* Slight shrink on scroll */
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.nav-logo {
+  font-family: 'Clash Display', sans-serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+  color: #fff;
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.nav-link {
+  font-weight: 500;
+  color: var(--text-primary);
+  position: relative;
+  padding: 8px 0;
+}
+
+/* Hover underline slides in from left */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-base) var(--ease-out-expo);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+.nav-link.active {
+  color: var(--accent-secondary);
+}
+
+/* Actions */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.icon-action {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--text-primary);
+  border-radius: 50%;
+  transition: all var(--duration-fast) var(--ease-out-expo);
+}
+
+.icon-action:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--accent-secondary);
+}
+
+.badge-count {
+  position: absolute;
+  top: 2px;
+  right: 0px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  height: 18px;
+  min-width: 18px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.cart-badge {
+  background-color: var(--accent-primary);
+  border-color: transparent;
+}
+
+
+/* Mobile & Responsive */
+.desktop-only { display: flex; }
+.md-hidden { display: none; }
+.mobile-menu-toggle { color: white; }
+
+@media (max-width: 768px) {
+  .desktop-only { display: none; }
+  .md-hidden { display: block; }
+  .hide-on-mobile { display: none; }
+}
+
+/* Mobile Slide-In Full Screen Menu */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  left: -100%; /* Hidden offscreen */
+  width: 100%;
+  height: 100vh;
+  background-color: var(--bg-primary);
+  z-index: 200;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: left var(--duration-slow) var(--ease-spring);
+}
+
+.mobile-menu.open {
+  left: 0;
+}
+
+.mobile-close-btn {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  color: var(--text-primary);
+}
+
+.mobile-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.mobile-link {
+  font-family: 'Clash Display', sans-serif;
+  font-size: var(--text-h2);
+  color: var(--text-secondary);
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all var(--duration-slow) var(--ease-out-expo);
+}
+
+.mobile-menu.open .mobile-link {
+  opacity: 1;
+  transform: translateX(0);
+  color: var(--text-primary);
+}
+
+.mobile-link:hover { color: var(--accent-secondary); }
+
+.mobile-divider {
+  width: 40px;
+  height: 2px;
+  background-color: var(--border-subtle);
+  margin: var(--space-2) 0;
+}
