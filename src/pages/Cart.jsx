@@ -1,49 +1,30 @@
 import React, { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { Minus, Plus, X, Lock, ArrowRight } from 'lucide-react';
-import { products, formatPrice } from '../data';
+import { formatPrice } from '../data';
 import { Button } from '../components/Button';
-import { Input } from '../components/Input';
+import { useCart } from '../context/CartContext';
 import './Cart.css';
 
 export const Cart = () => {
   const navigate = useNavigate();
-
-  // Mock initial cart items based on data
-  const [cartItems, setCartItems] = useState([
-    { ...products[0], cartId: 'c1', selectedSize: 'M', selectedColor: products[0].colors[0], qty: 1 },
-    { ...products[4], cartId: 'c2', selectedSize: 'One Size', selectedColor: products[4].colors[0], qty: 2 }
-  ]);
-
+  const { cart, removeFromCart, updateQty, subtotal } = useCart();
   const [coupon, setCoupon] = useState('');
-  
-  const handleRemove = (cartId) => {
-    setCartItems(items => items.filter(item => item.cartId !== cartId));
-  };
-
-  const handleUpdateQty = (cartId, delta) => {
-    setCartItems(items => items.map(item => {
-      if (item.cartId === cartId) {
-        const newQty = Math.max(1, item.qty + delta);
-        return { ...item, qty: newQty };
-      }
-      return item;
-    }));
-  };
 
   // Calculations
-  const subtotal = cartItems.reduce((acc, item) => acc + (item.price * item.qty), 0);
-  const isFreeShipping = subtotal >= 5000;
-  const shipping = isFreeShipping ? 0 : 500;
-  const tax = subtotal * 0.18; // 18% GST mock
+  const isFreeShipping = subtotal >= 1000;
+  const shipping = isFreeShipping ? 0 : 50;
+  const tax = subtotal * 0.08; // 8% Tax mock
   const total = subtotal + shipping + tax;
 
-  if (cartItems.length === 0) {
+  if (cart.length === 0) {
     return (
       <div className="cart-page page-container animate-fade-in">
-        <div className="container cart-empty-state">
+        <div className="container" style={{ textAlign: 'center', padding: 'var(--spacing-20) 0' }}>
            <h1 className="text-h1 mb-4">Your Bag is Empty</h1>
-           <p className="text-secondary mb-8">Discover our latest arrivals and redefine your style.</p>
+           <p className="footer-tagline" style={{ margin: '0 auto var(--spacing-8)' }}>
+             Discover our latest experimental garments and redefine your silhouette.
+           </p>
            <Button variant="primary" onClick={() => navigate('/shop')}>Start Shopping</Button>
         </div>
       </div>
@@ -54,105 +35,94 @@ export const Cart = () => {
     <div className="cart-page page-container animate-fade-in">
       <div className="container">
         
-        <h1 className="text-h1 mb-8">Your Bag ({cartItems.length})</h1>
+        <h1 className="shop-title" style={{ textAlign: 'left' }}>YOUR BAG ({cart.length})</h1>
 
         <div className="cart-layout">
           
-          {/* Left Panel - 65% Items List */}
+          {/* Left Panel - Items List */}
           <div className="cart-items-list">
-            <div className="cart-header text-sm text-secondary uppercase font-semibold mb-4 hidden-mobile">
-               <span className="col-product">Product</span>
-               <span className="col-qty">Quantity</span>
-               <span className="col-total">Total</span>
-            </div>
-
-            {cartItems.map((item) => (
+            {cart.map((item) => (
               <div key={item.cartId} className="cart-item-row">
                  
                  <div className="cart-product-info">
                    <img src={item.image} alt={item.name} className="cart-item-img" />
-                   <div>
-                     <h3 className="text-body font-medium">{item.name}</h3>
-                     <p className="text-secondary text-sm mt-1">{item.selectedColor} / {item.selectedSize}</p>
-                     <p className="mono text-secondary text-sm hidden-desktop mt-2">{formatPrice(item.price)}</p>
-                     
-                     <div className="hidden-desktop mt-3">
-                       <div className="flex items-center gap-3">
-                         <div className="quantity-stepper scale-90">
-                            <button className="btn-stepper flex items-center justify-center hover-scale" onClick={() => handleUpdateQty(item.cartId, -1)}><Minus size={14}/></button>
-                            <span className="mono font-semibold w-6 text-center">{item.qty}</span>
-                            <button className="btn-stepper flex items-center justify-center hover-scale" onClick={() => handleUpdateQty(item.cartId, 1)}><Plus size={14}/></button>
-                         </div>
-                         <button className="text-secondary hover-danger p-2" onClick={() => handleRemove(item.cartId)}><X size={18}/></button>
-                       </div>
-                     </div>
+                   <div className="cart-item-details">
+                     <h3>{item.name}</h3>
+                     <p>{item.color} / {item.size}</p>
+                     <p style={{ marginTop: 'var(--spacing-2)', color: 'var(--primary)' }}>{formatPrice(item.price)}</p>
                    </div>
                  </div>
 
-                 <div className="cart-product-qty hidden-mobile">
+                 <div className="cart-product-qty">
                    <div className="quantity-stepper">
-                      <button className="btn-stepper flex items-center justify-center hover-scale" onClick={() => handleUpdateQty(item.cartId, -1)}><Minus size={14}/></button>
-                      <span className="mono font-semibold w-6 text-center">{item.qty}</span>
-                      <button className="btn-stepper flex items-center justify-center hover-scale" onClick={() => handleUpdateQty(item.cartId, 1)}><Plus size={14}/></button>
+                      <button className="btn-stepper" onClick={() => updateQty(item.cartId, -1)}><Minus size={14}/></button>
+                      <span className="font-label" style={{ width: '24px', textAlign: 'center' }}>{item.qty}</span>
+                      <button className="btn-stepper" onClick={() => updateQty(item.cartId, 1)}><Plus size={14}/></button>
                    </div>
-                   <button className="text-secondary hover-danger ml-4" onClick={() => handleRemove(item.cartId)}><X size={20}/></button>
+                   <button 
+                     className="text-secondary" 
+                     style={{ borderBottom: '1px solid currentColor', fontSize: '0.75rem', marginLeft: 'var(--spacing-4)' }}
+                     onClick={() => removeFromCart(item.cartId)}
+                   >
+                     REMOVE
+                   </button>
                  </div>
 
-                 <div className="cart-product-total hidden-mobile">
-                   <span className="mono font-bold">{formatPrice(item.price * item.qty)}</span>
+                 <div className="cart-product-total">
+                   <span>{formatPrice(item.price * item.qty)}</span>
                  </div>
                  
               </div>
             ))}
           </div>
 
-          {/* Right Panel - 35% Summary */}
+          {/* Right Panel - Summary */}
           <div className="cart-summary-panel">
             <div className="summary-card">
-               <h2 className="text-h3 mb-6">Order Summary</h2>
+               <h2 className="footer-heading" style={{ fontSize: '1.25rem', color: 'var(--on-background)' }}>Order Summary</h2>
                
-               <div className="summary-row text-secondary mb-3">
+               <div className="summary-row">
                  <span>Subtotal</span>
-                 <span className="mono">{formatPrice(subtotal)}</span>
+                 <span>{formatPrice(subtotal)}</span>
                </div>
                
-               <div className="summary-row text-secondary mb-3">
+               <div className="summary-row">
                  <span>Shipping</span>
-                 <span className="mono">{isFreeShipping ? 'Free' : formatPrice(shipping)}</span>
+                 <span>{isFreeShipping ? 'FREE' : formatPrice(shipping)}</span>
                </div>
                
-               <div className="summary-row text-secondary mb-6 pb-6 border-b border-subtle">
-                 <span>Est. Taxes (18%)</span>
-                 <span className="mono">{formatPrice(tax)}</span>
+               <div className="summary-row">
+                 <span>Tax</span>
+                 <span>{formatPrice(tax)}</span>
                </div>
 
-               <div className="summary-row mb-8">
-                 <span className="font-bold text-lg">Total</span>
-                 <span className="mono font-bold text-xl">{formatPrice(total)}</span>
+               <div className="summary-row total">
+                 <span>Total</span>
+                 <span>{formatPrice(total)}</span>
                </div>
 
-               <div className="coupon-row mb-6">
-                 <Input 
-                   id="coupon" 
-                   label="Promo Code" 
-                   value={coupon} 
+               <div className="newsletter-input-group" style={{ margin: 'var(--spacing-6) 0' }}>
+                 <input 
+                   type="text" 
+                   placeholder="PROMO CODE" 
+                   className="newsletter-input"
+                   value={coupon}
                    onChange={e => setCoupon(e.target.value)}
                  />
-                 <Button variant="secondary" className="px-4 shrink-0">Apply</Button>
+                 <button className="newsletter-btn">Apply</button>
                </div>
 
                <Button 
                  variant="primary" 
-                 className="w-full justify-center h-14 text-lg mt-2 font-bold cta-btn" 
-                 icon={Lock}
+                 style={{ width: '100%', padding: 'var(--spacing-6)' }}
                  onClick={() => navigate('/checkout')}
                >
-                 Tread to Checkout <ArrowRight size={20} className="ml-2"/>
+                 Tread to Checkout <ArrowRight size={18} style={{ marginLeft: 'var(--spacing-2)' }}/>
                </Button>
                
-               <div className="text-center mt-6">
-                 <NavLink to="/shop" className="text-secondary text-sm underline-hover inline-flex items-center gap-2">
-                   Continue Shopping
+               <div style={{ textAlign: 'center', marginTop: 'var(--spacing-6)' }}>
+                 <NavLink to="/shop" className="footer-link" style={{ fontSize: '0.75rem' }}>
+                   CONTINUE SHOPPING
                  </NavLink>
                </div>
             </div>

@@ -1,0 +1,41 @@
+.journal-page {
+  padding-top: var(--spacing-24);
+  padding-bottom: var(--spacing-20);
+}
+
+.journal-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-10);
+}
+
+.journal-entry {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.entry-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-2);
+}
+
+.entry-title {
+  font-family: var(--font-headline);
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--on-background);
+  transition: transform var(--duration-base);
+}
+
+.entry-divider {
+  margin-top: var(--spacing-4);
+  height: 1px;
+  background: var(--outline-variant);
+}
+
+@media (max-width: 768px) {
+  .entry-title { font-size: 1.5rem; }
+}

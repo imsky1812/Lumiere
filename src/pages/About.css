@@ -1,0 +1,25 @@
+.about-page {
+  padding-top: var(--spacing-24);
+  padding-bottom: var(--spacing-20);
+}
+
+.editorial-grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.text-body {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  line-height: 1.8;
+  color: var(--on-background);
+}
+
+.editorial-image-placeholder {
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .text-h1 { font-size: 2.5rem; }
+  .text-body { font-size: 1.1rem; }
+}

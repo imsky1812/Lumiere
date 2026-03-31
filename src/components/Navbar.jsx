@@ -1,15 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Search, Heart, ShoppingBag, User, Menu, X } from 'lucide-react';
+import { useCart } from '../context/CartContext';
 import './Navbar.css';
 
 export const Navbar = () => {
+  const { cartCount } = useCart();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // Example badge counts
-  const wishlistCount = 2;
-  const cartCount = 3;
+  // Example placeholder for wishlist
+  const wishlistCount = 0;
 
   useEffect(() => {
     const handleScroll = () => {

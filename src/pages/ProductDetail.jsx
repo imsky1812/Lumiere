@@ -3,9 +3,13 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { Share, Star, ShoppingBag, Heart, Check, Plus, Minus, Truck, RefreshCw } from 'lucide-react';
 import { products, formatPrice } from '../data';
 import { Button } from '../components/Button';
+import { useCart } from '../context/CartContext';
+import { useToast } from '../context/ToastContext';
 import './ProductDetail.css';
 
 export const ProductDetail = () => {
+  const { addToCart } = useCart();
+  const { addToast } = useToast();
   // In a real app we'd fetch via id, mocking randomly here
   const { id } = useParams();
   const product = products.find(p => p.id === id) || products[0];
@@ -30,6 +34,8 @@ export const ProductDetail = () => {
   const handleAddToCart = () => {
     setIsAdding(true);
     setTimeout(() => {
+      addToCart(product, selectedSize, selectedColor, quantity);
+      addToast(`${product.name} added to bag`);
       setIsAdding(false);
       setIsAddedSuccess(true);
       setTimeout(() => setIsAddedSuccess(false), 2000);

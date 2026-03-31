@@ -1,11 +1,15 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { User, Package, Settings, LogOut, ChevronRight } from 'lucide-react';
 import { Button } from '../components/Button';
 import { Input } from '../components/Input';
+import { useToast } from '../context/ToastContext';
 import './Account.css';
 
 export const Account = () => {
   const navigate = useNavigate();
+  const { addToast } = useToast();
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [activeTab, setActiveTab] = useState('login');
   const [isLoading, setIsLoading] = useState(false);
 
@@ -15,9 +19,66 @@ export const Account = () => {
     // Simulate auth
     setTimeout(() => {
       setIsLoading(false);
-      navigate('/');
-    }, 1500);
+      setIsLoggedIn(true);
+      addToast('Welcome back to the Atelier');
+    }, 1200);
   };
+
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+    addToast('Logged out successfully');
+  };
+
+  if (isLoggedIn) {
+     return (
+       <div className="account-page page-container animate-fade-in">
+         <div className="container" style={{ maxWidth: '800px' }}>
+           <div className="profile-header mb-12">
+              <h1 className="text-h1">MY ACCOUNT</h1>
+              <p className="text-secondary mono uppercase text-xs tracking-widest mt-2">Member since MAR 2026</p>
+           </div>
+
+           <div className="profile-grid">
+              <div className="profile-sidebar">
+                 <div className="profile-nav">
+                    <button className="profile-nav-link active"><User size={18}/> PROFILE</button>
+                    <button className="profile-nav-link"><Package size={18}/> ORDERS</button>
+                    <button className="profile-nav-link"><Settings size={18}/> SETTINGS</button>
+                    <button className="profile-nav-link text-red-400" onClick={handleLogout}><LogOut size={18}/> LOGOUT</button>
+                 </div>
+              </div>
+
+              <div className="profile-main">
+                 <div className="profile-section mb-10">
+                    <h3 className="font-label text-primary uppercase mb-6">Personal Silhouette</h3>
+                    <div className="profile-info-row">
+                       <span>Full Name</span>
+                       <span className="font-medium">SARVESH ATELIER</span>
+                    </div>
+                    <div className="profile-info-row">
+                       <span>Email</span>
+                       <span className="font-medium">contact@lumiere.vision</span>
+                    </div>
+                 </div>
+
+                 <div className="profile-section">
+                    <h3 className="font-label text-primary uppercase mb-6">Recent Activity</h3>
+                    <div className="order-mini-card">
+                       <div className="flex justify-between">
+                          <span className="mono text-xs">ORDER #LMR928374</span>
+                          <span className="text-xs text-primary">TRANSIT</span>
+                       </div>
+                       <Button variant="secondary" style={{ marginTop: 'var(--spacing-4)', fontSize: '0.75rem' }}>
+                          TRACK SILHOUETTE <ChevronRight size={14}/>
+                       </Button>
+                    </div>
+                 </div>
+              </div>
+           </div>
+         </div>
+       </div>
+     );
+  }
 
   return (
     <div className="account-page flex items-center justify-center animate-fade-in w-full min-h-screen pt-20 pb-20">
@@ -49,7 +110,7 @@ export const Account = () => {
                  </div>
                  
                  <div className="text-right mt-2 mb-6">
-                    <a href="#" className="text-accent-secondary text-sm hover-underline">Forgot Password?</a>
+                    <a href="#" className="text-accent-secondary text-sm hover-underline font-label uppercase text-xs">Forgot Password?</a>
                  </div>
 
                  <Button type="submit" variant="primary" className="w-full h-12" isLoading={isLoading}>
@@ -57,17 +118,11 @@ export const Account = () => {
                  </Button>
 
                  <div className="auth-divider my-6">
-                   <span className="bg-surface px-4 text-xs uppercase text-secondary tracking-widest relative z-10">Or</span>
+                    <span className="bg-surface px-4 text-xs uppercase text-secondary tracking-widest relative z-10">Or</span>
                  </div>
 
                  <Button type="button" variant="social" className="w-full">
-                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-2 inline-block">
-                     <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-                     <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-                     <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
-                     <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-                   </svg>
-                   Continue with Google
+                   Continue with Vision ID
                  </Button>
               </form>
             ) : (
@@ -82,7 +137,7 @@ export const Account = () => {
                    Create Account
                  </Button>
 
-                 <p className="text-xs text-secondary text-center mt-6 leading-relaxed">
+                 <p className="text-xs text-secondary text-center mt-6 leading-relaxed font-label">
                    By creating an account, you agree to our <a href="#" className="underline hover:text-primary">Terms of Service</a> and <a href="#" className="underline hover:text-primary">Privacy Policy</a>.
                  </p>
               </form>
