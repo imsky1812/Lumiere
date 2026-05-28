@@ -4,12 +4,14 @@ import { Link } from 'react-router-dom';
 import { formatPrice } from '../data';
 import { Button } from './Button';
 import { useCart } from '../context/CartContext';
+import { useWishlist } from '../context/WishlistContext';
 import { useToast } from '../context/ToastContext';
 import './ProductCard.css';
 
 export const ProductCard = ({ product }) => {
   const { id, name, price, image, badges, colors, sizes } = product;
   const { addToCart } = useCart();
+  const { toggleWishlist, inWishlist } = useWishlist();
   const { addToast } = useToast();
   const [isHovered, setIsHovered] = useState(false);
 
@@ -20,6 +22,17 @@ export const ProductCard = ({ product }) => {
     const defaultColor = colors ? colors[0] : 'None';
     addToCart(product, defaultSize, defaultColor, 1);
     addToast(`${name} added to bag`);
+  };
+
+  const handleToggleWishlist = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleWishlist(id);
+    if (inWishlist(id)) {
+      addToast(`${name} removed from wishlist`);
+    } else {
+      addToast(`${name} added to wishlist`);
+    }
   };
   return (
     <div 
@@ -53,8 +66,13 @@ export const ProductCard = ({ product }) => {
           >
             Add to Bag
           </Button>
-          <Button variant="icon" className="btn-icon-only flex-none text-red-500">
-            <Heart size={20} />
+          <Button 
+            variant="icon" 
+            className="btn-icon-only flex-none text-red-500"
+            onClick={handleToggleWishlist}
+            style={{ color: inWishlist(id) ? 'var(--primary)' : 'inherit' }}
+          >
+            <Heart size={20} fill={inWishlist(id) ? "currentColor" : "none"} />
           </Button>
         </div>
       </div>
@@ -62,8 +80,8 @@ export const ProductCard = ({ product }) => {
       <div className="product-info">
         <Link to={`/product/${id}`} className="product-details-link">
           <div className="product-details">
-            <h3 className="product-name font-medium">{product.name}</h3>
-            <p className="product-price mono font-bold">{formatPrice(product.price)}</p>
+            <h3 className="product-name font-medium">{name}</h3>
+            <p className="product-price mono font-bold">{formatPrice(price)}</p>
           </div>
         </Link>
         

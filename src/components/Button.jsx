@@ -5,6 +5,7 @@ import './Button.css';
 export const Button = ({
   children,
   variant = 'primary',
+  size = 'md',
   isLoading = false,
   isSuccess = false,
   disabled = false,
@@ -14,6 +15,7 @@ export const Button = ({
 }) => {
   const baseClass = 'custom-btn';
   const variantClass = `btn-${variant}`;
+  const sizeClass = `btn-${size}`;
   
   const stateClass = isSuccess 
     ? 'btn-success-state' 
@@ -24,6 +26,7 @@ export const Button = ({
   const combinedClasses = [
     baseClass, 
     variantClass, 
+    sizeClass,
     stateClass, 
     className
   ].filter(Boolean).join(' ');

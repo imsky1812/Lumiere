@@ -3,12 +3,19 @@
   overflow: hidden;
   transition: all var(--duration-base) var(--ease-editorial);
   padding: var(--spacing-4);
-  background: transparent;
+  background: rgba(25, 25, 31, 0.3);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
 .product-card:hover {
-  background: var(--bg-container-low);
-  backdrop-filter: blur(10px);
+  background: rgba(35, 35, 43, 0.55);
+  border-color: rgba(168, 164, 255, 0.15);
+  box-shadow: 0 10px 30px rgba(168, 164, 255, 0.06), 0 8px 25px rgba(0, 0, 0, 0.35);
+  transform: translateY(-4px);
 }
 
 .product-image-container {
@@ -41,14 +48,39 @@
 }
 
 .badge {
-  background: var(--bg-container-highest);
+  background: rgba(14, 14, 19, 0.65);
   color: var(--on-background);
   font-family: var(--font-label);
-  font-size: 10px;
+  font-size: 9px;
+  font-weight: 600;
   padding: 4px 8px;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  backdrop-filter: blur(5px);
+  letter-spacing: 0.12em;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+}
+
+.badge-new {
+  border-color: rgba(168, 164, 255, 0.45);
+  color: var(--primary);
+}
+
+.badge-limited {
+  border-color: rgba(0, 210, 253, 0.45);
+  color: var(--secondary);
+}
+
+.badge-signature {
+  border-color: rgba(251, 248, 255, 0.45);
+  color: var(--tertiary);
+}
+
+.badge-atelier, .badge-utility {
+  border-color: rgba(168, 164, 255, 0.3);
+  color: var(--primary);
+  background: rgba(103, 93, 249, 0.12);
 }
 
 .product-info {
@@ -66,13 +98,20 @@
 .product-name {
   font-family: var(--font-headline);
   font-size: 0.875rem;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  color: var(--on-surface-variant);
+  transition: color var(--duration-base) var(--ease-editorial);
+}
+
+.product-card:hover .product-name {
+  color: var(--on-background);
 }
 
 .product-price {
   font-family: var(--font-label);
   font-size: 0.875rem;
+  font-weight: 600;
   color: var(--secondary);
 }
 
@@ -94,10 +133,17 @@
 }
 
 .swatch-circle {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  border: 1px solid var(--outline-variant);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5);
+  transition: all var(--duration-base) var(--ease-editorial);
+}
+
+.swatch-circle:hover {
+  transform: scale(1.25);
+  border-color: var(--primary);
 }
 
 .product-swatches {
