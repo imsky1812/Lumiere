@@ -3,6 +3,21 @@
   padding-bottom: var(--spacing-20);
 }
 
+.account-page.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 144px);
+  padding-top: var(--spacing-24);
+  padding-bottom: var(--spacing-24);
+}
+
+.auth-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
 /* Auth Styles */
 .auth-card {
   width: 100%;

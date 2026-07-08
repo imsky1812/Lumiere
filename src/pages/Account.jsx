@@ -373,7 +373,7 @@ export const Account = () => {
   }
 
   return (
-    <div className="account-page flex items-center justify-center animate-fade-in w-full min-h-screen pt-20 pb-20">
+    <div className="account-page auth-page page-container animate-fade-in">
       <div className="auth-card" style={{ borderRadius: 'var(--radius-lg)', boxShadow: '0 10px 40px rgba(0,0,0,0.4)' }}>
          
          {/* Custom Tabs */}
@@ -396,7 +396,7 @@ export const Account = () => {
          <div className="auth-content">
             {authTab === 'login' ? (
               <form onSubmit={handleLoginSubmit} className="auth-form animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-4)' }}>
-                 <div className="flex flex-col gap-4">
+                 <div className="auth-form-fields">
                    <Input 
                      id="login-email" 
                      type="email" 
@@ -415,7 +415,7 @@ export const Account = () => {
                    />
                  </div>
                  
-                 <div className="text-right mt-2" style={{ marginBottom: 'var(--spacing-2)' }}>
+                 <div style={{ textAlign: 'right', marginTop: 'var(--spacing-2)', marginBottom: 'var(--spacing-2)' }}>
                     <a href="#" onClick={(e) => { e.preventDefault(); addToast('Password reset is simulated. Try password: password'); }} className="text-secondary hover-underline font-label uppercase text-xs" style={{ fontSize: '10px' }}>Forgot Password?</a>
                  </div>
 
@@ -433,7 +433,7 @@ export const Account = () => {
               </form>
             ) : (
               <form onSubmit={handleRegisterSubmit} className="auth-form animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-4)' }}>
-                 <div className="flex flex-col gap-4">
+                 <div className="auth-form-fields">
                    <Input 
                      id="reg-name" 
                      type="text" 
@@ -464,7 +464,7 @@ export const Account = () => {
                    Create Account
                  </Button>
 
-                 <p className="text-xs text-secondary text-center mt-6 leading-relaxed font-label" style={{ fontSize: '10px', marginTop: 'var(--spacing-4)' }}>
+                 <p className="font-label" style={{ fontSize: '10px', color: 'var(--on-surface-variant)', textAlign: 'center', lineHeight: '1.6', marginTop: 'var(--spacing-4)' }}>
                    By creating an account, you agree to our <a href="#" onClick={(e) => e.preventDefault()} className="underline text-primary">Terms of Service</a> and <a href="#" onClick={(e) => e.preventDefault()} className="underline text-primary">Privacy Policy</a>.
                  </p>
               </form>

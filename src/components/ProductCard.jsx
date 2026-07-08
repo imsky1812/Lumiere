@@ -9,7 +9,7 @@ import { useToast } from '../context/ToastContext';
 import './ProductCard.css';
 
 export const ProductCard = ({ product }) => {
-  const { id, name, price, image, badges, colors, sizes } = product;
+  const { id, name, price, image, images, badges, colors, sizes } = product;
   const { addToCart } = useCart();
   const { toggleWishlist, inWishlist } = useWishlist();
   const { addToast } = useToast();
@@ -53,7 +53,10 @@ export const ProductCard = ({ product }) => {
             </div>
           )}
 
-          <img src={image} alt={name} className={`product-image ${isHovered ? 'hover' : ''}`} loading="lazy" />
+          <img src={image} alt={name} className="product-image product-image-primary" loading="lazy" />
+          {images && images.length >= 2 && (
+            <img src={images[1]} alt={`${name} Alternate view`} className="product-image product-image-hover" loading="lazy" />
+          )}
         </Link>
 
         {/* Hover Actions */}

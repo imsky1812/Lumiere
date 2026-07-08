@@ -138,8 +138,13 @@ export const Checkout = () => {
   const taxAmount = (subtotal - discountAmount) * 0.08;
   const total = subtotal - discountAmount + shipping + taxAmount;
 
+  useEffect(() => {
+    if (cart.length === 0) {
+      navigate('/cart');
+    }
+  }, [cart, navigate]);
+
   if (cart.length === 0) {
-    navigate('/cart');
     return null;
   }
 

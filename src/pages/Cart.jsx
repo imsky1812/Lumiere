@@ -42,35 +42,41 @@ export const Cart = () => {
           {/* Left Panel - Items List */}
           <div className="cart-items-list">
             {cart.map((item) => (
-              <div key={item.cartId} className="cart-item-row">
+              <div key={item.cartId} className="cart-item-card animate-fade-up">
                  
-                 <div className="cart-product-info">
-                   <img src={item.image} alt={item.name} className="cart-item-img" />
-                   <div className="cart-item-details">
+                 {/* Product Image */}
+                 <img src={item.image} alt={item.name} className="cart-item-img" />
+
+                 {/* Product Info & Controls Grid */}
+                 <div className="cart-item-content">
+                   <div className="cart-item-header-row">
                      <h3>{item.name}</h3>
-                     <p>{item.color} / {item.size}</p>
-                     <p style={{ marginTop: 'var(--spacing-2)', color: 'var(--primary)' }}>{formatPrice(item.price)}</p>
+                     <span className="cart-item-price mono">{formatPrice(item.price)}</span>
+                   </div>
+                   
+                   <p className="cart-item-meta">{item.color} / {item.size}</p>
+
+                   <div className="cart-item-controls-row">
+                     <div className="quantity-stepper">
+                        <button className="btn-stepper flex items-center justify-center" onClick={() => updateQty(item.cartId, -1)} aria-label="Decrease quantity"><Minus size={12}/></button>
+                        <span className="qty-value font-label">{item.qty}</span>
+                        <button className="btn-stepper flex items-center justify-center" onClick={() => updateQty(item.cartId, 1)} aria-label="Increase quantity"><Plus size={12}/></button>
+                     </div>
+                     
+                     <div className="cart-item-total mono">
+                       <span>Total: {formatPrice(item.price * item.qty)}</span>
+                     </div>
                    </div>
                  </div>
 
-                 <div className="cart-product-qty">
-                   <div className="quantity-stepper">
-                      <button className="btn-stepper" onClick={() => updateQty(item.cartId, -1)}><Minus size={14}/></button>
-                      <span className="font-label" style={{ width: '24px', textAlign: 'center' }}>{item.qty}</span>
-                      <button className="btn-stepper" onClick={() => updateQty(item.cartId, 1)}><Plus size={14}/></button>
-                   </div>
-                   <button 
-                     className="text-secondary" 
-                     style={{ borderBottom: '1px solid currentColor', fontSize: '0.75rem', marginLeft: 'var(--spacing-4)' }}
-                     onClick={() => removeFromCart(item.cartId)}
-                   >
-                     REMOVE
-                   </button>
-                 </div>
-
-                 <div className="cart-product-total">
-                   <span>{formatPrice(item.price * item.qty)}</span>
-                 </div>
+                 {/* Absolute Position Remove Button */}
+                 <button 
+                   className="cart-item-remove-btn flex items-center justify-center" 
+                   onClick={() => removeFromCart(item.cartId)}
+                   aria-label="Remove item"
+                 >
+                   <X size={16}/>
+                 </button>
                  
               </div>
             ))}

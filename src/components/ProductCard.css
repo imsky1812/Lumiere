@@ -2,20 +2,17 @@
   position: relative;
   overflow: hidden;
   transition: all var(--duration-base) var(--ease-editorial);
-  padding: var(--spacing-4);
-  background: rgba(25, 25, 31, 0.3);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .product-card:hover {
-  background: rgba(35, 35, 43, 0.55);
-  border-color: rgba(168, 164, 255, 0.15);
-  box-shadow: 0 10px 30px rgba(168, 164, 255, 0.06), 0 8px 25px rgba(0, 0, 0, 0.35);
-  transform: translateY(-4px);
+  background: transparent;
+  box-shadow: none;
+  transform: translateY(-2px);
 }
 
 .product-image-container {
@@ -30,11 +27,30 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--duration-slow) var(--ease-editorial);
+  transition: opacity var(--duration-slow) var(--ease-editorial), transform var(--duration-slow) var(--ease-editorial);
 }
 
-.product-card:hover .product-image {
-  transform: scale(1.05);
+.product-image-primary {
+  opacity: 1;
+}
+
+.product-image-hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.product-card:hover .product-image-primary {
+  opacity: 0;
+  transform: scale(1.03);
+}
+
+.product-card:hover .product-image-hover {
+  opacity: 1;
+  transform: scale(1.03);
 }
 
 .product-badges {
