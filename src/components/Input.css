@@ -8,29 +8,30 @@
 
 .input-wrapper {
   position: relative;
-  background-color: var(--bg-surface);
-  border: 1.5px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  transition: border-color var(--duration-fast) var(--ease-out-expo),
-              box-shadow var(--duration-fast) var(--ease-out-expo);
+  background-color: var(--bg-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-default);
+  transition: border-color var(--duration-fast) var(--ease-out-quart),
+              background var(--duration-fast) var(--ease-out-quart);
 }
 
 .input-wrapper.focused {
-  border-color: var(--border-active);
-  box-shadow: 0 0 0 1px rgba(108, 99, 255, 0.2);
+  border-color: var(--accent);
+  background-color: var(--bg-container);
 }
 
 .input-wrapper.error {
-  border-color: var(--accent-danger);
+  border-color: #d16a5a;
 }
 
 .custom-input {
   width: 100%;
   background: transparent;
   border: none;
-  color: var(--text-primary);
-  padding: 24px 16px 8px 16px; /* Space for the floating label */
+  color: var(--on-background);
+  padding: 24px 16px 8px 16px;
   font-size: var(--text-body);
+  font-family: var(--font-body);
   outline: none;
 }
 
@@ -38,32 +39,33 @@
   position: absolute;
   left: 16px;
   top: 16px;
-  color: var(--text-secondary);
+  color: var(--on-surface-dim);
   font-size: var(--text-body);
   pointer-events: none;
-  transition: all var(--duration-base) var(--ease-out-expo);
+  transition: transform var(--duration-base) var(--ease-out-quart),
+              color var(--duration-base) var(--ease-out-quart);
   transform-origin: left top;
 }
 
 .floating-label.floating {
-  transform: translateY(-10px) scale(0.75);
-  color: var(--text-secondary);
+  transform: translateY(-10px) scale(0.72);
+  color: var(--on-surface-variant);
 }
 
 .input-wrapper.focused .floating-label.floating {
-  color: var(--accent-primary);
+  color: var(--accent);
 }
 
 .input-wrapper.error .floating-label.floating {
-  color: var(--accent-danger);
+  color: #d16a5a;
 }
 
 .required-asterisk {
-  color: var(--accent-danger);
+  color: var(--accent);
 }
 
 .input-error-msg {
-  color: var(--accent-danger);
+  color: #d16a5a;
   font-size: var(--text-xs);
   padding-left: 4px;
 }

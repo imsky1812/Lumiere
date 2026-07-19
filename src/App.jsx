@@ -38,13 +38,6 @@ function App() {
       <CartProvider>
         <WishlistProvider>
           <ToastProvider>
-            {/* Background floating glow blobs */}
-            <div className="glow-blobs-container">
-              <div className="glow-blob blob-1"></div>
-              <div className="glow-blob blob-2"></div>
-              <div className="glow-blob blob-3"></div>
-            </div>
-
             <div className="flex flex-col min-h-screen">
               <ScrollToTop />
               <Navbar />

@@ -15,20 +15,17 @@
   display: flex;
   gap: var(--spacing-6);
   padding: var(--spacing-6);
-  background: rgba(25, 25, 31, 0.25);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: var(--bg-container-low);
+  border: 1px solid var(--outline-variant);
   margin-bottom: var(--spacing-4);
   border-radius: var(--radius-lg);
-  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  transition: border-color var(--duration-base) var(--ease-editorial),
+              background var(--duration-base) var(--ease-editorial);
 }
 
 .cart-item-card:hover {
-  background: rgba(35, 35, 43, 0.45);
-  border-color: rgba(226, 139, 240, 0.15);
-  box-shadow: 0 10px 30px rgba(226, 139, 240, 0.06), 0 8px 25px rgba(0, 0, 0, 0.35);
+  background: var(--bg-container);
+  border-color: var(--outline);
 }
 
 .cart-item-img {
@@ -37,7 +34,7 @@
   object-fit: cover;
   background: var(--bg-container-low);
   border-radius: var(--radius-default);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--outline-variant);
   flex-shrink: 0;
 }
 
@@ -116,15 +113,12 @@
 }
 
 .cart-summary-panel {
-  background: rgba(25, 25, 31, 0.45);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-container);
+  border: 1px solid var(--outline-variant);
   border-radius: var(--radius-lg);
   padding: var(--spacing-10);
   position: sticky;
   top: var(--spacing-24);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
 }
 
 .summary-card h2 {

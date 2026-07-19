@@ -8,9 +8,16 @@
   font-weight: 500;
   text-transform: uppercase;
   cursor: pointer;
-  transition: all var(--duration-base) var(--ease-editorial);
+  transition: background var(--duration-base) var(--ease-editorial),
+              border-color var(--duration-base) var(--ease-editorial),
+              color var(--duration-base) var(--ease-editorial),
+              transform var(--duration-fast) var(--ease-out-quart);
   border: 1px solid transparent;
 }
+
+.custom-btn:disabled { cursor: not-allowed; }
+.animate-spin { animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 
 /* Sizing variations */
 .btn-sm {
@@ -35,45 +42,44 @@
 }
 
 .btn-primary {
-  background: var(--gradient-primary);
-  color: var(--on-primary);
-  font-weight: 700;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
 }
 
 .btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 25px rgba(103, 93, 249, 0.25);
+  background: var(--accent-bright);
 }
 
 .btn-primary:active {
-  transform: translateY(1px);
+  transform: scale(0.98);
 }
 
 .btn-secondary {
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--outline);
   color: var(--on-background);
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.05);
   border-color: var(--on-background);
-  transform: translateY(-1px);
 }
 
 .btn-secondary:active {
-  transform: translateY(1px);
+  transform: scale(0.98);
 }
 
 .btn-text {
   background: transparent;
-  color: var(--secondary);
+  color: var(--on-background);
   padding: 0;
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid var(--accent);
+  border-radius: 0;
+  padding-bottom: 2px;
 }
 
 .btn-text:hover {
-  border-bottom-color: var(--secondary);
+  color: var(--accent);
 }
 
 .btn-loading-state, .btn-success-state {

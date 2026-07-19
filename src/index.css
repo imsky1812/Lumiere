@@ -1,34 +1,53 @@
 :root {
-  /* Colors - LUMIÈRE Palette */
-  --bg-primary: #0e0e13;
-  --bg-surface: #0e0e13;
-  --bg-container: #19191f;
-  --bg-container-high: #1f1f26;
-  --bg-container-highest: #25252d;
-  --bg-container-low: #131319;
-  --bg-container-lowest: #000000;
-  
-  --primary: #e28bf0;
-  --primary-container: #cf70dd;
-  --primary-dim: #b550c4;
-  --secondary: #9c1c31;
-  --tertiary: #fbf8ff;
-  
-  --on-background: #fdf5fd;
-  --on-primary: #3a0045;
-  --on-surface-variant: #cbbccf;
-  --outline-variant: #524754;
-  
-  /* Typography - Editorial Pairings */
+  /* ============================================================
+     LUMIÈRE — Refined Dark Monochrome
+     Near-black stage · warm off-white ink · single champagne accent.
+     Legacy token/class names are preserved so the whole site
+     inherits this system without per-file structural changes.
+     ============================================================ */
+
+  /* Surfaces — neutral near-black, layered by luminance only */
+  --bg-primary: #0b0b0d;
+  --bg-surface: #0d0d10;
+  --bg-container-lowest: #060608;
+  --bg-container-low: #101013;
+  --bg-container: #151519;
+  --bg-container-high: #1c1c21;
+  --bg-container-highest: #26262c;
+
+  /* Accent — one locked champagne, used sparingly */
+  --accent: #c9a86a;
+  --accent-bright: #e0c489;
+  --accent-dim: #9e7f45;
+  --on-accent: #17130a;
+
+  /* Legacy accent aliases → all resolve to the single champagne family */
+  --primary: var(--accent);
+  --primary-container: var(--accent-dim);
+  --primary-dim: var(--accent-dim);
+  --secondary: var(--accent);
+  --tertiary: #f2efe9;
+
+  /* Ink */
+  --on-background: #f2efe9;
+  --on-primary: var(--on-accent);
+  --on-surface-variant: #9c988f;
+  --on-surface-dim: #74716a;
+
+  /* Lines */
+  --outline: #2c2c32;
+  --outline-variant: #232329;
+
+  /* Typography */
   --font-headline: 'Epilogue', sans-serif;
   --font-body: 'Manrope', sans-serif;
   --font-label: 'Space Grotesk', sans-serif;
-  
-  /* Gradients */
-  --gradient-primary: linear-gradient(135deg, #e28bf0 0%, #b550c4 100%);
-  --gradient-glass: linear-gradient(135deg, rgba(44, 30, 48, 0.6) 0%, rgba(25, 18, 28, 0.6) 100%);
-  
-  /* Spacing Grid (8px base) */
+
+  /* Accent surface fills (flat — no decorative gradients) */
+  --gradient-primary: linear-gradient(180deg, var(--accent-bright) 0%, var(--accent) 100%);
+  --gradient-glass: linear-gradient(180deg, rgba(28, 28, 33, 0.92) 0%, rgba(18, 18, 22, 0.92) 100%);
+
+  /* Spacing (8px base) */
   --spacing-1: 8px;
   --spacing-2: 16px;
   --spacing-3: 24px;
@@ -41,32 +60,45 @@
   --spacing-16: 128px;
   --spacing-20: 160px;
   --spacing-24: 192px;
-  
-  /* Radii */
-  --radius-default: 4px;
-  --radius-lg: 8px;
-  
-  /* Animation */
+
+  /* Radii — sharp, editorial */
+  --radius-default: 2px;
+  --radius-lg: 4px;
+
+  /* Motion */
   --ease-editorial: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --duration-slow: 0.6s;
   --duration-base: 0.3s;
+  --duration-fast: 0.16s;
 
-  /* Typography Scale */
-  --text-hero: clamp(3.5rem, 8vw, 7rem);
-  --text-h1: clamp(2rem, 4vw, 3.5rem);
+  /* Type scale */
+  --text-hero: clamp(3.25rem, 7.5vw, 6rem);
+  --text-h1: clamp(2rem, 4vw, 3.25rem);
   --text-h2: clamp(1.5rem, 2.5vw, 2.25rem);
   --text-h3: 1.25rem;
   --text-body: 1rem;
   --text-small: 0.875rem;
   --text-xs: 0.75rem;
+
+  /* Z-index scale */
+  --z-sticky: 100;
+  --z-nav: 1000;
+  --z-overlay: 2000;
+  --z-modal: 3000;
+  --z-toast: 5000;
+
+  color-scheme: dark;
 }
 
-/* Reset & Base HTML */
-*,::before,::after {
+/* Reset & base */
+*, ::before, ::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
+
+html { -webkit-text-size-adjust: 100%; }
 
 body {
   background-color: var(--bg-primary);
@@ -77,20 +109,22 @@ body {
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-h1,h2,h3,h4,h5,h6 {
+h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-headline);
   margin: 0;
-  line-height: 0.95;
+  line-height: 0.98;
   text-transform: uppercase;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  color: var(--on-background);
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+p { text-wrap: pretty; }
+
+a { color: inherit; text-decoration: none; }
 
 button {
   cursor: pointer;
@@ -98,17 +132,35 @@ button {
   border: none;
   font-family: inherit;
   font-size: inherit;
+  color: inherit;
 }
 
-/* Typography Utility Classes */
+img { max-width: 100%; display: block; }
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Typography utilities */
 .font-headline { font-family: var(--font-headline); }
 .font-label { font-family: var(--font-label); }
-.font-mono { font-family: var(--font-label); } /* Space Grotesk has a mono feel */
-
+.font-mono, .mono { font-family: var(--font-label); }
 .uppercase { text-transform: uppercase; }
 .italic { font-style: italic; }
+.text-primary { color: var(--accent); }
+.text-secondary { color: var(--on-surface-variant); }
+.text-center { text-align: center; }
+.text-xs { font-size: var(--text-xs); }
+.tracking-widest { letter-spacing: 0.2em; }
+.mt-10 { margin-top: var(--spacing-10); }
 
-/* Layout Utils */
+/* Layout utils */
 .container {
   max-width: 1440px;
   margin: 0 auto;
@@ -116,47 +168,87 @@ button {
 }
 
 @media (max-width: 640px) {
-  .container {
-    padding: 0 var(--spacing-2);
-  }
+  .container { padding: 0 var(--spacing-2); }
 }
 
-.section-spacing {
-  padding: var(--spacing-10) 0;
+.section-spacing { padding: var(--spacing-12) 0; }
+
+main { min-height: calc(100vh - 200px); }
+
+.page-container {
+  position: relative;
+  z-index: 2;
 }
 
-/* Base Interactions */
-.hover-glass {
-  transition: all var(--duration-base) var(--ease-editorial);
+/* ============================================================
+   Elevated surfaces — legacy "glass" class names, now refined
+   solid materials: hairline borders + tinted shadow, no blur.
+   ============================================================ */
+.hover-glass { transition: background var(--duration-base) var(--ease-editorial); }
+.hover-glass:hover { background: var(--bg-container-high); }
+
+.glass,
+.glass-panel {
+  background: var(--bg-container);
+  border: 1px solid var(--outline-variant);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.02) inset;
 }
-.hover-glass:hover {
+
+.glass-card {
+  background: var(--bg-container);
+  border: 1px solid var(--outline-variant);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  transition: border-color var(--duration-base) var(--ease-editorial),
+              background var(--duration-base) var(--ease-editorial),
+              transform var(--duration-base) var(--ease-editorial);
+}
+
+.glass-card:hover {
   background: var(--bg-container-high);
-  backdrop-filter: blur(10px);
+  border-color: var(--outline);
+  transform: translateY(-2px);
 }
 
-/* Glassmorphism */
-.glass {
-  background: var(--gradient-glass);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+.glass-input {
+  background: var(--bg-container-low) !important;
+  border: 1px solid var(--outline-variant) !important;
+  color: var(--on-background);
+  transition: border-color var(--duration-base) var(--ease-editorial),
+              background var(--duration-base) var(--ease-editorial);
 }
 
-/* Animations */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
+.glass-input::placeholder { color: var(--on-surface-dim); }
+
+.glass-input:focus {
+  border-color: var(--accent) !important;
+  background: var(--bg-container) !important;
 }
 
-.animate-fade-up {
-  animation: fadeInUp var(--duration-slow) var(--ease-editorial) forwards;
+.glass-button {
+  background: transparent;
+  border: 1px solid var(--outline);
+  color: var(--on-background);
+  transition: background var(--duration-base) var(--ease-editorial),
+              border-color var(--duration-base) var(--ease-editorial),
+              color var(--duration-base) var(--ease-editorial);
 }
 
-/* --- Toast Notifications --- */
+.glass-button:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.glass-button:active { transform: scale(0.98); }
+
+/* ============================================================
+   Toasts
+   ============================================================ */
 .toast-container {
   position: fixed;
   bottom: var(--spacing-6);
   right: var(--spacing-6);
-  z-index: 5000;
+  z-index: var(--z-toast);
   display: flex;
   flex-direction: column;
   gap: var(--spacing-2);
@@ -168,7 +260,7 @@ button {
   background: var(--bg-container-high);
   color: var(--on-background);
   padding: var(--spacing-4) var(--spacing-6);
-  border: 1px solid var(--outline-variant);
+  border: 1px solid var(--outline);
   font-family: var(--font-label);
   font-size: 0.75rem;
   letter-spacing: 0.1em;
@@ -177,174 +269,47 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-8);
-  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
 }
 
-.toast-success {
-  border-left: 2px solid var(--primary);
-}
+.toast-success { border-left: 1px solid var(--accent); }
 
-.animate-slide-up {
-  animation: slideUp 0.4s var(--ease-editorial) forwards;
-}
-
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px); }
+/* ============================================================
+   Animations
+   ============================================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* --- Layout Refinement --- */
+.animate-fade-up {
+  animation: fadeInUp var(--duration-slow) var(--ease-out-quart) forwards;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s var(--ease-out-quart) forwards;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-pop { animation: popIn var(--duration-fast) var(--ease-out-quart) forwards; }
+
+/* Small helpers kept from prior build */
 .w-full { width: 100%; }
 .h-12 { height: 48px; }
 .w-12 { width: 48px; }
 
-main {
-  min-height: calc(100vh - 200px); /* Ensure footer stays down */
-}
-
-/* Glassmorphism primitives */
-.glass-panel {
-  background: rgba(25, 25, 31, 0.45);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05), 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-}
-
-.glass-card {
-  background: rgba(25, 25, 31, 0.55);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.03), 0 10px 40px rgba(0, 0, 0, 0.4);
-  transition: all var(--duration-base) var(--ease-editorial);
-}
-
-.glass-card:hover {
-  background: rgba(35, 35, 43, 0.65);
-  border-color: rgba(168, 164, 255, 0.2);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 15px 45px rgba(168, 164, 255, 0.08), 0 10px 30px rgba(0, 0, 0, 0.5);
-}
-
-.glass-input {
-  background: rgba(20, 20, 26, 0.6) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  backdrop-filter: blur(10px);
-  color: var(--on-background);
-  transition: all var(--duration-base) var(--ease-editorial);
-}
-
-.glass-input:focus {
-  border-color: var(--primary) !important;
-  box-shadow: 0 0 15px rgba(168, 164, 255, 0.2);
-  background: rgba(25, 25, 31, 0.8) !important;
-}
-
-.glass-button {
-  background: rgba(168, 164, 255, 0.08);
-  backdrop-filter: blur(5px);
-  border: 1px solid rgba(168, 164, 255, 0.2);
-  color: var(--on-background);
-  transition: all var(--duration-base) var(--ease-editorial);
-}
-
-.glass-button:hover {
-  background: var(--gradient-primary);
-  border-color: var(--primary);
-  color: var(--on-primary);
-  box-shadow: 0 0 20px rgba(168, 164, 255, 0.4);
-}
-
-/* Background floating glow blobs */
-.glow-blobs-container {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  background-color: var(--bg-primary);
-}
-
-.glow-blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(140px);
-  opacity: 0.15;
-  mix-blend-mode: screen;
-}
-
-.blob-1 {
-  top: -10%;
-  left: -10%;
-  width: 50vw;
-  height: 50vw;
-  background: radial-gradient(circle, #b550c4 0%, rgba(181, 80, 196, 0) 70%);
-  animation: float-blob-1 25s infinite alternate ease-in-out;
-}
-
-.blob-2 {
-  bottom: -15%;
-  right: -10%;
-  width: 60vw;
-  height: 60vw;
-  background: radial-gradient(circle, #9c1c31 0%, rgba(156, 28, 49, 0) 70%);
-  animation: float-blob-2 30s infinite alternate ease-in-out;
-}
-
-.blob-3 {
-  top: 40%;
-  right: 20%;
-  width: 35vw;
-  height: 35vw;
-  background: radial-gradient(circle, #e28bf0 0%, rgba(226, 139, 240, 0) 70%);
-  opacity: 0.08;
-  animation: float-blob-3 20s infinite alternate ease-in-out;
-}
-
-@keyframes float-blob-1 {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(80px, 60px) scale(1.1); }
-}
-
-@keyframes float-blob-2 {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(-100px, -50px) scale(1.15); }
-}
-
-@keyframes float-blob-3 {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(50px, -80px) scale(0.9); }
-}
-
-/* Premium thin scrollbar styles */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: rgba(14, 14, 19, 0.5);
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--primary);
-}
-
-/* Page container padding override */
-.page-container {
-  position: relative;
-  z-index: 2;
-}
-
-/* Infinite Typography Marquee */
+/* ============================================================
+   Announcement marquee — single, restrained, hairline strip
+   ============================================================ */
 @keyframes marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
@@ -355,53 +320,73 @@ main {
   overflow: hidden;
   width: 100%;
   background: var(--bg-container-lowest);
-  padding: var(--spacing-4) 0;
+  border-top: 1px solid var(--outline-variant);
+  border-bottom: 1px solid var(--outline-variant);
+  padding: var(--spacing-3) 0;
   user-select: none;
 }
 
 .marquee-list {
   display: flex;
-  animation: marquee 25s linear infinite;
+  animation: marquee 40s linear infinite;
   width: max-content;
 }
 
 .marquee-item {
   font-family: var(--font-label);
-  font-size: 0.813rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--on-surface-variant);
-  padding: 0 var(--spacing-4);
+  color: var(--on-surface-dim);
+  padding: 0 var(--spacing-5);
   white-space: nowrap;
   display: flex;
   align-items: center;
 }
 
 .marquee-item::after {
-  content: '·';
-  color: var(--primary);
-  font-size: 1.5rem;
-  margin-left: var(--spacing-8);
+  content: '';
+  width: 3px;
+  height: 3px;
+  background: var(--accent);
+  margin-left: var(--spacing-10);
+  opacity: 0.7;
 }
 
-/* Global Responsive Helpers */
+/* ============================================================
+   Scrollbar
+   ============================================================ */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-container-lowest); }
+::-webkit-scrollbar-thumb {
+  background: var(--outline);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent-dim); }
+
+/* ============================================================
+   Responsive helpers
+   ============================================================ */
 @media (max-width: 1024px) {
-  .desktop-only {
-    display: none !important;
-  }
+  .desktop-only { display: none !important; }
 }
-
 @media (min-width: 1025px) {
-  .md-hidden {
-    display: none !important;
-  }
+  .md-hidden { display: none !important; }
 }
-
 @media (max-width: 768px) {
-  .hide-on-mobile {
-    display: none !important;
-  }
+  .hide-on-mobile { display: none !important; }
 }
 
-
+/* ============================================================
+   Reduced motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-list { animation: none !important; }
+}

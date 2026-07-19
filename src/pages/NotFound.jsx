@@ -9,14 +9,8 @@ export const NotFound = () => {
 
   return (
     <div className="not-found-page w-full min-h-screen flex items-center justify-center relative overflow-hidden animate-fade-in">
-      
-      {/* Animated Background Shapes */}
-      <div className="shape shape-1"></div>
-      <div className="shape shape-2"></div>
-      <div className="shape shape-3"></div>
-
       <div className="not-found-content text-center relative z-10 p-6">
-        <h1 className="error-code clash-text">404</h1>
+        <h1 className="error-code">4<span className="accent-digit">0</span>4</h1>
         <h2 className="text-h2 mt-4 mb-2">Page Not Found</h2>
         <p className="text-secondary max-w-sm mx-auto mb-8">
           The curated piece you are looking for has been moved or no longer exists in our collection.

@@ -27,18 +27,9 @@ export const Home = () => {
       <section className="hero-section container">
         <div className="hero-content">
           <h1 className="hero-headline animate-fade-up">
-            <span style={{ display: 'block' }}>REDEFINE </span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              THE 
-              <span className="inline-hero-img-wrap">
-                <img 
-                  src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=200&auto=format&fit=crop" 
-                  alt="Atelier detail" 
-                  className="inline-hero-img"
-                />
-              </span>
-            </span>
-            <span style={{ display: 'block', color: 'var(--primary)' }}>SILHOUETTE</span>
+            <span style={{ display: 'block' }}>REDEFINE</span>
+            <span style={{ display: 'block' }}>THE</span>
+            <span style={{ display: 'block', color: 'var(--accent)' }}>SILHOUETTE</span>
           </h1>
           <p className="hero-subheadline animate-fade-up" style={{ animationDelay: '100ms' }}>
             Experimental garments engineered with technical precision. 

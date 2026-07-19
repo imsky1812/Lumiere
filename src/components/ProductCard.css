@@ -64,39 +64,30 @@
 }
 
 .badge {
-  background: rgba(14, 14, 19, 0.65);
+  background: rgba(6, 6, 8, 0.72);
   color: var(--on-background);
   font-family: var(--font-label);
   font-size: 9px;
   font-weight: 600;
   padding: 4px 8px;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 2px;
+  letter-spacing: 0.14em;
+  border: 1px solid var(--outline);
+  border-radius: 0;
 }
 
-.badge-new {
-  border-color: rgba(168, 164, 255, 0.45);
-  color: var(--primary);
-}
-
+/* Accent badges: reserve champagne for the "hero" states only */
+.badge-new,
+.badge-atelier,
 .badge-limited {
-  border-color: rgba(0, 210, 253, 0.45);
-  color: var(--secondary);
+  border-color: var(--accent-dim);
+  color: var(--accent-bright);
 }
 
-.badge-signature {
-  border-color: rgba(251, 248, 255, 0.45);
-  color: var(--tertiary);
-}
-
-.badge-atelier, .badge-utility {
-  border-color: rgba(168, 164, 255, 0.3);
-  color: var(--primary);
-  background: rgba(103, 93, 249, 0.12);
+.badge-signature,
+.badge-utility {
+  border-color: var(--outline);
+  color: var(--on-background);
 }
 
 .product-info {
@@ -127,8 +118,9 @@
 .product-price {
   font-family: var(--font-label);
   font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--secondary);
+  font-weight: 500;
+  color: var(--on-background);
+  letter-spacing: 0.02em;
 }
 
 .product-actions {
